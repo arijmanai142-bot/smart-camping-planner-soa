@@ -1,0 +1,13 @@
+{
+  "name": "camping-rest-service",
+  "version": "1.0.0",
+  "description": "Service RESTful (Node.js / Express) : activités locales pour Smart Camping Planner",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/store.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

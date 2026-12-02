@@ -1,0 +1,297 @@
+[
+  {
+    "id": 1,
+    "nom": "Plongée sous-marine à Tabarka",
+    "categorie": "sport",
+    "region": "Tabarka",
+    "description": "Baptême ou sortie de plongée sur les fonds rocheux et coralliens de la côte.",
+    "dureeHeures": 3,
+    "difficulte": "moyenne",
+    "prixTnd": 120,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux"
+    ]
+  },
+  {
+    "id": 2,
+    "nom": "Randonnée dans la forêt d'Aïn Draham",
+    "categorie": "randonnee",
+    "region": "Tabarka",
+    "description": "Sentier à travers la forêt de chênes-lièges.",
+    "dureeHeures": 4,
+    "difficulte": "moyenne",
+    "prixTnd": 0,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux"
+    ]
+  },
+  {
+    "id": 3,
+    "nom": "Visite du fort génois et du vieux port",
+    "categorie": "culture",
+    "region": "Tabarka",
+    "description": "Visite du fort sur l'îlot relié à la ville et balade sur le port.",
+    "dureeHeures": 2,
+    "difficulte": "facile",
+    "prixTnd": 10,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux",
+      "venteux"
+    ]
+  },
+  {
+    "id": 4,
+    "nom": "Dégustation de produits du terroir",
+    "categorie": "gastronomie",
+    "region": "Tabarka",
+    "description": "Miel, huile d'olive et spécialités locales chez des producteurs.",
+    "dureeHeures": 2,
+    "difficulte": "facile",
+    "prixTnd": 25,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux",
+      "pluvieux",
+      "venteux"
+    ]
+  },
+  {
+    "id": 5,
+    "nom": "Kitesurf à Ghar El Melh",
+    "categorie": "sport",
+    "region": "Bizerte",
+    "description": "Session de kitesurf sur la lagune, avec ou sans moniteur.",
+    "dureeHeures": 3,
+    "difficulte": "difficile",
+    "prixTnd": 90,
+    "meteoAdaptee": [
+      "venteux",
+      "ensoleille"
+    ]
+  },
+  {
+    "id": 6,
+    "nom": "Visite de la Kasbah et du Vieux Port",
+    "categorie": "culture",
+    "region": "Bizerte",
+    "description": "Balade dans les ruelles de la médina et autour du Vieux Port.",
+    "dureeHeures": 3,
+    "difficulte": "facile",
+    "prixTnd": 5,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux",
+      "venteux"
+    ]
+  },
+  {
+    "id": 7,
+    "nom": "Observation des oiseaux au parc d'Ichkeul",
+    "categorie": "randonnee",
+    "region": "Bizerte",
+    "description": "Parcours à pied autour du lac pour observer les oiseaux migrateurs.",
+    "dureeHeures": 4,
+    "difficulte": "facile",
+    "prixTnd": 8,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux"
+    ]
+  },
+  {
+    "id": 8,
+    "nom": "Musée océanographique",
+    "categorie": "culture",
+    "region": "Bizerte",
+    "description": "Visite d'un musée couvert, idéale les jours de pluie.",
+    "dureeHeures": 2,
+    "difficulte": "facile",
+    "prixTnd": 6,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux",
+      "pluvieux",
+      "venteux"
+    ]
+  },
+  {
+    "id": 9,
+    "nom": "Journée de plage à Yasmine Hammamet",
+    "categorie": "plage",
+    "region": "Hammamet",
+    "description": "Baignade et détente sur la plage.",
+    "dureeHeures": 5,
+    "difficulte": "facile",
+    "prixTnd": 0,
+    "meteoAdaptee": [
+      "ensoleille"
+    ]
+  },
+  {
+    "id": 10,
+    "nom": "Visite de la médina et de la Kasbah",
+    "categorie": "culture",
+    "region": "Hammamet",
+    "description": "Découverte des remparts, des ruelles et du panorama sur la mer.",
+    "dureeHeures": 2,
+    "difficulte": "facile",
+    "prixTnd": 8,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux",
+      "venteux"
+    ]
+  },
+  {
+    "id": 11,
+    "nom": "Atelier de poterie",
+    "categorie": "culture",
+    "region": "Hammamet",
+    "description": "Initiation au tournage de la poterie chez un artisan.",
+    "dureeHeures": 2,
+    "difficulte": "facile",
+    "prixTnd": 35,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux",
+      "pluvieux",
+      "venteux"
+    ]
+  },
+  {
+    "id": 12,
+    "nom": "Hammam traditionnel",
+    "categorie": "detente",
+    "region": "Hammamet",
+    "description": "Séance de hammam et massage.",
+    "dureeHeures": 2,
+    "difficulte": "facile",
+    "prixTnd": 40,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux",
+      "pluvieux",
+      "venteux"
+    ]
+  },
+  {
+    "id": 13,
+    "nom": "Balade à dos de dromadaire dans le Grand Erg",
+    "categorie": "randonnee",
+    "region": "Douz",
+    "description": "Excursion dans les dunes, avec coucher de soleil.",
+    "dureeHeures": 3,
+    "difficulte": "facile",
+    "prixTnd": 50,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux"
+    ]
+  },
+  {
+    "id": 14,
+    "nom": "Quad dans les dunes",
+    "categorie": "sport",
+    "region": "Douz",
+    "description": "Sortie encadrée en quad dans le désert.",
+    "dureeHeures": 2,
+    "difficulte": "moyenne",
+    "prixTnd": 80,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux"
+    ]
+  },
+  {
+    "id": 15,
+    "nom": "Musée du Sahara",
+    "categorie": "culture",
+    "region": "Douz",
+    "description": "Visite du musée consacré à la vie et aux traditions du Sahara.",
+    "dureeHeures": 1,
+    "difficulte": "facile",
+    "prixTnd": 5,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux",
+      "pluvieux",
+      "venteux"
+    ]
+  },
+  {
+    "id": 16,
+    "nom": "Soirée sous les étoiles au campement",
+    "categorie": "detente",
+    "region": "Douz",
+    "description": "Dîner, musique traditionnelle et observation des étoiles.",
+    "dureeHeures": 4,
+    "difficulte": "facile",
+    "prixTnd": 45,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux"
+    ]
+  },
+  {
+    "id": 17,
+    "nom": "Balade dans la palmeraie de Tozeur",
+    "categorie": "randonnee",
+    "region": "Tozeur",
+    "description": "Promenade à pied ou en calèche dans l'oasis.",
+    "dureeHeures": 2,
+    "difficulte": "facile",
+    "prixTnd": 15,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux"
+    ]
+  },
+  {
+    "id": 18,
+    "nom": "Excursion aux oasis de montagne (Chebika, Tamerza)",
+    "categorie": "randonnee",
+    "region": "Tozeur",
+    "description": "Journée en 4x4 et à pied entre canyons, cascades et oasis.",
+    "dureeHeures": 8,
+    "difficulte": "moyenne",
+    "prixTnd": 70,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux"
+    ]
+  },
+  {
+    "id": 19,
+    "nom": "Visite du Chott el Jérid",
+    "categorie": "culture",
+    "region": "Tozeur",
+    "description": "Traversée du grand lac salé, avec arrêts photo.",
+    "dureeHeures": 3,
+    "difficulte": "facile",
+    "prixTnd": 30,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux",
+      "venteux"
+    ]
+  },
+  {
+    "id": 20,
+    "nom": "Visite du musée Dar Cheraït",
+    "categorie": "culture",
+    "region": "Tozeur",
+    "description": "Musée couvert sur les arts et traditions de la région.",
+    "dureeHeures": 2,
+    "difficulte": "facile",
+    "prixTnd": 10,
+    "meteoAdaptee": [
+      "ensoleille",
+      "nuageux",
+      "pluvieux",
+      "venteux"
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+# Builds et dépendances
+target/
+node_modules/
+.mule/
+bin/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+# Archives et documents du cours
+examen Arij/
+*.zip
+*.pdf
+~$*

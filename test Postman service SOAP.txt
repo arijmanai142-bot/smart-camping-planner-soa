@@ -1,0 +1,203 @@
+TESTS POSTMAN - SERVICE SOAP "HEBERGEMENTS" (Java / JAX-WS)
+=============================================================
+
+Lancer d'abord le service : IntelliJ > Main > Run
+WSDL : http://localhost:8086/camping/hebergements?wsdl
+XSD  : http://localhost:8086/camping/hebergements?xsd=1
+
+En SOAP, il n'y a pas de GET / PUT / DELETE comme en REST :
+TOUTES les requêtes sont des POST vers la même URL.
+C'est la balise dans le <soapenv:Body> qui choisit l'opération.
+
+Réglages Postman (identiques pour tous les tests) :
+  Méthode : POST
+  URL     : http://localhost:8086/camping/hebergements
+  Headers : Content-Type = text/xml; charset=utf-8
+  Body    : raw > XML
+
+Codes HTTP :
+  200 = réponse normale
+  500 = SOAP Fault (erreur métier). C'est la norme SOAP 1.1.
+        Le message d'erreur est dans la balise <faultstring>.
+
+
+MODÈLE DE BODY (enveloppe SOAP)
+-------------------------------
+Remplacer ICI par le bloc de l'opération à tester.
+
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:c="http://camping.iset.tn/">
+   <soapenv:Body>
+      ICI
+   </soapenv:Body>
+</soapenv:Envelope>
+
+
+=============================================================
+OPÉRATION 1 : listerRegions
+=============================================================
+
+Test 1 - liste des régions
+<c:listerRegions/>
+Attendu : 200, 5 balises <region> : Bizerte, Douz, Hammamet, Tabarka, Tozeur
+
+
+=============================================================
+OPÉRATION 2 : getHebergement
+=============================================================
+
+Test 2 - hébergement existant
+<c:getHebergement><id>5</id></c:getHebergement>
+Attendu : 200, Dar Sidi Salem (maison_hotes, Bizerte)
+
+Test 3 - hébergement inexistant
+<c:getHebergement><id>99</id></c:getHebergement>
+Attendu : 500, Fault "Hébergement introuvable : id 99"
+
+
+=============================================================
+OPÉRATION 3 : rechercherHebergements (cas normaux)
+=============================================================
+
+Test 4 - Douz en janvier (camping du désert ouvert l'hiver)
+<c:rechercherHebergements>
+   <region>Douz</region>
+   <type></type>
+   <dateArrivee>2027-01-10</dateArrivee>
+   <dateDepart>2027-01-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 200, 3 hébergements (Campement des dunes, Dar Douz, Maison des jeunes de Douz)
+
+Test 5 - Tabarka en janvier (camping fermé l'hiver)
+<c:rechercherHebergements>
+   <region>Tabarka</region>
+   <type></type>
+   <dateArrivee>2027-01-10</dateArrivee>
+   <dateDepart>2027-01-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 200, 2 hébergements (Dar El Morjane, Maison des jeunes de Tabarka)
+
+Test 6 - Tabarka en juillet
+<c:rechercherHebergements>
+   <region>Tabarka</region>
+   <type></type>
+   <dateArrivee>2027-07-10</dateArrivee>
+   <dateDepart>2027-07-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 200, 3 hébergements (le camping est ouvert)
+
+Test 7 - filtre par type
+<c:rechercherHebergements>
+   <region>Tabarka</region>
+   <type>camping</type>
+   <dateArrivee>2027-07-10</dateArrivee>
+   <dateDepart>2027-07-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 200, 1 hébergement (Camping Pinède de Tabarka)
+
+Test 8 - la casse est ignorée
+<c:rechercherHebergements>
+   <region>tozeur</region>
+   <type>MAISON_HOTES</type>
+   <dateArrivee>2027-03-01</dateArrivee>
+   <dateDepart>2027-03-04</dateDepart>
+</c:rechercherHebergements>
+Attendu : 200, 1 hébergement (Dar Tozeur)
+
+Test 9 - désert en été (campings fermés)
+<c:rechercherHebergements>
+   <region>Tozeur</region>
+   <type></type>
+   <dateArrivee>2027-07-10</dateArrivee>
+   <dateDepart>2027-07-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 200, 2 hébergements (Dar Tozeur, Maison des jeunes de Tozeur)
+
+Test 10 - aucun résultat (liste vide, pas une erreur)
+<c:rechercherHebergements>
+   <region>Douz</region>
+   <type>camping</type>
+   <dateArrivee>2027-07-10</dateArrivee>
+   <dateDepart>2027-07-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 200, réponse vide (aucune balise <hebergement>)
+
+
+=============================================================
+OPÉRATION 3 : rechercherHebergements (gestion des erreurs)
+=============================================================
+
+Test 11 - région inconnue
+<c:rechercherHebergements>
+   <region>Paris</region>
+   <type></type>
+   <dateArrivee>2027-01-10</dateArrivee>
+   <dateDepart>2027-01-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 500, Fault "Région inconnue : Paris. Régions disponibles : [...]"
+
+Test 12 - région manquante
+<c:rechercherHebergements>
+   <region></region>
+   <type></type>
+   <dateArrivee>2027-01-10</dateArrivee>
+   <dateDepart>2027-01-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 500, Fault "La région est obligatoire"
+
+Test 13 - type inconnu
+<c:rechercherHebergements>
+   <region>Douz</region>
+   <type>hotel</type>
+   <dateArrivee>2027-01-10</dateArrivee>
+   <dateDepart>2027-01-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 500, Fault "Type inconnu : hotel. Valeurs possibles : [...]"
+
+Test 14 - date au mauvais format
+<c:rechercherHebergements>
+   <region>Douz</region>
+   <type></type>
+   <dateArrivee>2027-13-45</dateArrivee>
+   <dateDepart>2027-01-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 500, Fault "dateArrivee invalide : 2027-13-45 (format attendu AAAA-MM-JJ)"
+
+Test 15 - date manquante
+<c:rechercherHebergements>
+   <region>Douz</region>
+   <type></type>
+   <dateArrivee>2027-01-10</dateArrivee>
+   <dateDepart></dateDepart>
+</c:rechercherHebergements>
+Attendu : 500, Fault "dateDepart est obligatoire (format AAAA-MM-JJ)"
+
+Test 16 - départ avant l'arrivée
+<c:rechercherHebergements>
+   <region>Douz</region>
+   <type></type>
+   <dateArrivee>2027-01-13</dateArrivee>
+   <dateDepart>2027-01-10</dateDepart>
+</c:rechercherHebergements>
+Attendu : 500, Fault "dateDepart doit être après dateArrivee"
+
+Test 17 - arrivée dans le passé
+<c:rechercherHebergements>
+   <region>Douz</region>
+   <type></type>
+   <dateArrivee>2025-01-10</dateArrivee>
+   <dateDepart>2025-01-13</dateDepart>
+</c:rechercherHebergements>
+Attendu : 500, Fault "dateArrivee ne peut pas être dans le passé"
+
+Test 18 - séjour trop long (plus de 30 nuits)
+<c:rechercherHebergements>
+   <region>Douz</region>
+   <type></type>
+   <dateArrivee>2027-01-01</dateArrivee>
+   <dateDepart>2027-03-01</dateDepart>
+</c:rechercherHebergements>
+Attendu : 500, Fault "Le séjour ne peut pas dépasser 30 nuits"
+
+Test 19 - opération inexistante
+<c:supprimerHebergement><id>1</id></c:supprimerHebergement>
+Attendu : 500, Fault (opération inconnue : elle n'existe pas dans le WSDL)

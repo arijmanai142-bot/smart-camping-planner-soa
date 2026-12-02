@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:wsc="http://www.mulesoft.org/schema/mule/wsc"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/wsc http://www.mulesoft.org/schema/mule/wsc/current/mule-wsc.xsd">
+
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config">
+		<http:listener-connection host="localhost" port="8090" />
+	</http:listener-config>
+	<http:request-config name="HTTP_Request_Geocoding" doc:name="HTTP Request configuration">
+		<http:request-connection protocol="HTTPS" host="geocoding-api.open-meteo.com" port="443" />
+	</http:request-config>
+	<http:request-config name="HTTP_Request_Meteo" doc:name="HTTP Request configuration">
+		<http:request-connection protocol="HTTPS" host="api.open-meteo.com" port="443" />
+	</http:request-config>
+	<http:request-config name="HTTP_Request_Rest" doc:name="HTTP Request configuration">
+		<http:request-connection host="localhost" port="3001" />
+	</http:request-config>
+	<http:request-config name="HTTP_Request_Equipement" doc:name="HTTP Request configuration">
+		<http:request-connection host="localhost" port="8087" />
+	</http:request-config>
+	<wsc:config name="Web_Service_Consumer_Config" doc:name="Web Service Consumer Config">
+		<wsc:connection wsdlLocation="http://localhost:8086/camping/hebergements?wsdl" service="HebergementService" port="HebergementServicePort" address="http://localhost:8086/camping/hebergements" />
+	</wsc:config>
+
+	
+	<flow name="SoapFlow" doc:name="SoapFlow">
+		<http:listener doc:name="Listener" config-ref="HTTP_Listener_config" path="/hebergements/{region}/{dateArrivee}/{dateDepart}" />
+		<set-variable value="#[attributes.uriParams.region]" doc:name="Set Variable" variableName="region" />
+		<set-variable value="#[attributes.uriParams.dateArrivee]" doc:name="Set Variable" variableName="dateArrivee" />
+		<set-variable value="#[attributes.uriParams.dateDepart]" doc:name="Set Variable" variableName="dateDepart" />
+		<ee:transform doc:name="Transform Message">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/xml
+ns ns0 http://camping.iset.tn/
+---
+{
+	ns0#rechercherHebergements: {
+		region: vars.region,
+		dateArrivee: vars.dateArrivee,
+		dateDepart: vars.dateDepart
+	}
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<wsc:consume doc:name="Consume" config-ref="Web_Service_Consumer_Config" operation="rechercherHebergements">
+		</wsc:consume>
+		<ee:transform doc:name="Transform Message">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+ns ns0 http://camping.iset.tn/
+---
+payload.body.ns0#rechercherHebergementsResponse.*hebergement]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" message="#[payload]" />
+	</flow>
+
+	
+	<flow name="MeteoFlow" doc:name="MeteoFlow">
+		<http:listener doc:name="Listener" config-ref="HTTP_Listener_config" path="/meteo/{region}/{dateArrivee}/{dateDepart}" />
+		<set-variable value="#[attributes.uriParams.region]" doc:name="Set Variable" variableName="region" />
+		<set-variable value="#[attributes.uriParams.dateArrivee]" doc:name="Set Variable" variableName="dateArrivee" />
+		<set-variable value="#[attributes.uriParams.dateDepart]" doc:name="Set Variable" variableName="dateDepart" />
+		<http:request method="GET" doc:name="Request" config-ref="HTTP_Request_Geocoding" path="/v1/search">
+			<http:query-params><![CDATA[#[output application/java
+---
+{
+	"name" : vars.region,
+	"count" : "1",
+	"countryCode" : "TN"
+}]]]></http:query-params>
+		</http:request>
+		<set-variable value="#[payload.results[0].latitude]" doc:name="Set Variable" variableName="latitude" />
+		<set-variable value="#[payload.results[0].longitude]" doc:name="Set Variable" variableName="longitude" />
+		<http:request method="GET" doc:name="Request" config-ref="HTTP_Request_Meteo" path="/v1/forecast">
+			<http:query-params><![CDATA[#[output application/java
+---
+{
+	"latitude" : vars.latitude as String,
+	"longitude" : vars.longitude as String,
+	"daily" : "temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max",
+	"timezone" : "Africa/Tunis",
+	"start_date" : vars.dateArrivee,
+	"end_date" : vars.dateDepart
+}]]]></http:query-params>
+		</http:request>
+		<logger level="INFO" doc:name="Logger" message="#[payload]" />
+	</flow>
+
+	
+	<flow name="RestFlow" doc:name="RestFlow">
+		<http:listener doc:name="Listener" config-ref="HTTP_Listener_config" path="/activites/{region}" />
+		<set-variable value="#[attributes.uriParams.region]" doc:name="Set Variable" variableName="region" />
+		<http:request method="GET" doc:name="Request" config-ref="HTTP_Request_Rest" path="/activities">
+			<http:query-params><![CDATA[#[output application/java
+---
+{
+	"region" : vars.region
+}]]]></http:query-params>
+		</http:request>
+		<logger level="INFO" doc:name="Logger" message="#[payload]" />
+	</flow>
+
+	<flow name="EquipementFlow" doc:name="EquipementFlow">
+		<http:listener doc:name="Listener" config-ref="HTTP_Listener_config" path="/equipements/{categorie}" />
+		<set-variable value="#[attributes.uriParams.categorie]" doc:name="Set Variable" variableName="categorie" />
+		<http:request method="GET" doc:name="Request" config-ref="HTTP_Request_Equipement" path="/service/Equipement/{categorie}">
+			<http:uri-params><![CDATA[#[output application/java
+---
+{
+	"categorie" : vars.categorie
+}]]]></http:uri-params>
+		</http:request>
+		<logger level="INFO" doc:name="Logger" message="#[payload]" />
+	</flow>
+</mule>
